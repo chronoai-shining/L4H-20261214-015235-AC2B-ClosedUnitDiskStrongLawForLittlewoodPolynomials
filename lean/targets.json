@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-015235-AC2B-ClosedUnitDiskStrongLawForLittlewoodPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "253a6af0921f0a9ac54bcf0de585b14c3568e8d173eba439abaa675c134c449c",
+      "source": {
+        "revision": "fa32d5b2e8808db13a5f5fc922f5869ffa88933a",
+        "path": "README.md",
+        "sha256": "f852d80705c102e89c8cb3291171ecc3ffc101a147e46afda5028f5ef8d4914f",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some unsolved problems (1961), Section V, item 2, printed page 252, equation (V.2.2), using the closed-disk convention of the Erdős Problems entry for Problem 522.",
+        "prior_credit": "Przemek Chojecki, Yongchan Kwon and James Zou, and Sebastien Kawada gave written proofs of the strong law. Kawada and Kenta Kitamura independently gave Lean proofs of the closed-disk form."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, form the partial sum $P_n(z)=\\sum_{k=0}^n\\varepsilon_k z^k$ using the same sign sequence. Let $R_n$ be the number of complex roots of $P_n$ in the closed unit disk $\\{z\\in\\mathbb C:|z|\\le 1\\}$, counted with multiplicity. As $n\\to\\infty$, is it true that almost surely\n$\\frac{R_n}{n}\\longrightarrow\\frac12\\;?$",
+          "title": "Erdős Problem 522: The closed unit disk strong law for random Littlewood polynomials",
+          "value": "The formal statement makes the shared sequence of coefficients and the inclusion of roots on the unit circle explicit."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，用这列符号构成部分和 $P_n(z)=\\sum_{k=0}^n\\varepsilon_k z^k$。记 $R_n$ 为 $P_n$ 在闭单位圆盘 $\\{z\\in\\mathbb C:|z|\\le 1\\}$ 内的复根个数，按重数计数。当 $n\\to\\infty$ 时，是否几乎必然有\n$$\\frac{R_n}{n}\\longrightarrow\\frac12\\;?$$",
+          "title": "Erdős 问题 522：随机利特尔伍德多项式闭单位圆盘根数的强定律",
+          "value": "形式化题面明确不同次数共用同一列系数，并按重数计入单位圆周上的根。"
+        }
+      }
+    }
+  }
 }
