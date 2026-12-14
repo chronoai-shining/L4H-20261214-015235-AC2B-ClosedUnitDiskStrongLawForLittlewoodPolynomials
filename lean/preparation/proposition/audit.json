@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "相邻次数的部分和复用此前全部系数。系数下标从零开始，两个次数之间可以因共享前缀而相关。",
+      "clause": "shared-independent-process",
+      "conclusion": "对每个满足假设的过程，结论给出同一个随样本变化的多项式序列的概率一极限。",
+      "definitions": "系数过程的类型是自然数到样本到复数。iIndepFun 表示整族独立，要求有限子族的逆像事件满足乘积分解。",
+      "dependencies": "样本空间只需要 Mathlib 的 MeasurableSpace、Measure、IsProbabilityMeasure 及 iIndepFun。这对应固定上游的 MeasureSpace 和独立性字段。",
+      "hypotheses": "IsProbabilityMeasure 将总质量固定为一。独立性与随后逐系数的均匀律合起来，就是双语假设的独立同分布公平符号。",
+      "nonvacuity": "取可数公平硬币乘积空间及所有坐标符号便同时满足全概率和整族独立，故目标的前提可实现。",
+      "quantifiers": "先全称量化样本类型、σ 代数及其上任意概率测度和一列随机系数，之后的 n 和 ω 都使用这一列 ε。",
+      "scope_and_credit": "印本以同一 t 生成各阶部分和。索引主条目按独立均匀正负一释义。Kawada 的书面推论允许更一般的阶间依赖，冻结对象是同一符号列的部分和。 https://users.renyi.hu/~p_erdos/1961-22.pdf#page=32 https://arxiv.org/html/2610.11324v1#S1.Thmtheorem2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 容许函数在零测集内取其他复值。可以同时选取逐系数的可测符号版本，所有部分和及极限事件只可能在公共零测集上变化。",
+      "clause": "fair-marginals",
+      "conclusion": "对零例外取可数并，得到一个概率一集合，其上每个系数都是非零符号，故各阶均可按标称次数归一。",
+      "definitions": "均匀律用计数测度在集合负一和一上的归一化限制来表述。两点互异，各有一单位计数质量。",
+      "dependencies": "Mathlib 的 pdf.IsUniform 给出推前测度等于计数测度在该两点集上的条件测度。两个原子均为复数 Borel 单点。",
+      "hypotheses": "该均匀律给两个原子各二分之一概率，补集概率零。独立性由前一前提另行给出。",
+      "nonvacuity": "公平硬币的每个坐标经两符号编码后满足该均匀律，且两个值均以正概率出现。",
+      "quantifiers": "对所有自然数 k 逐一要求同一个概率测度下的边缘均匀律，系数值依赖于样本 ω。",
+      "scope_and_credit": "采用索引正负一口径。Kitamura 文件中的 erdos_522_zero_one_solved 单列处理零一取值及其可能的次数下降。 https://www.erdosproblems.com/522 https://github.com/KitaKen1/erdos-522-strong-law/blob/9374493206d192708ef50f90f2752aa0dc690e16/lean/Erdos522StrongLawFC.lean#L9098-L9104",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为零时求和只留常数项，实数除零在 Lean 中有定义。自然数 atTop 上忽略这一个首项，覆盖正整数极限。",
+      "clause": "polynomial-prefix",
+      "conclusion": "各阶的根多重集都来自这一个部分和 P。最高次符号几乎处处非零，所以分母 n 就是该多项式的次数。",
+      "definitions": "Finset.range (n + 1) 枚举零到 n。Polynomial.monomial k (ε k ω) 求值为对应系数乘 z 的第 k 次幂。",
+      "dependencies": "Mathlib 的 Finset.range、Finset.sum 与 Polynomial.monomial 给出固定上游 KacCoefficients.polynomial 的展开。",
+      "hypotheses": "可数个公平符号条件同时成立的全测集上，常数项与最高次项均非零，P 的次数正好为 n。",
+      "nonvacuity": "取 n 等于一得到符号常数项加符号一次项。二者均非零，产生一阶多项式且确有一个复根。",
+      "quantifiers": "n 和 ω 是局部比例函数的参数。求和指标 k 从零到 n，并在同一 ω 处读取外层已经选定的 ε。",
+      "scope_and_credit": "原题写幂级数的第 n 阶部分和。Kwon 和 Zou 的正文先以系数个数索引，推论 9.6 特意换回同一第 n 次约定。 https://users.renyi.hu/~p_erdos/1961-22.pdf#page=32 https://raw.githubusercontent.com/ykwon0407/erdos-521-522/c995c5285183b8b64cb9db7cf35016e29590ce96/Erdos_522_final.pdf#page=30",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单位圆周上模长等于一的根通过筛选。首阶多项式的根必为一或负一，两者都应计入。",
+      "clause": "closed-disk-multiplicity",
+      "conclusion": "过滤的基数就是 R_n，边界上的重复根按其重数贡献。countP_eq_card_filter 把该计数接到上游的 countP。",
+      "definitions": "复平面的 Metric.closedBall 0 1 等价于模长不超过一。Polynomial.roots 是保留根重数的多重集。",
+      "dependencies": "目标只用 Mathlib 的 Polynomial.roots、Metric.closedBall、Multiset.filter 和 Multiset.card。经典可判定性只决定筛选谓词。",
+      "hypotheses": "一列公平符号保证每阶多项式几乎处处非零，因此复根多重集给通常的含重数根计数。",
+      "nonvacuity": "例如符号多项式 1-z-z²+z³ 等于 (1-z)(1-z²)，闭盘根计数为三，因为一是二重根，负一是一重根。",
+      "quantifiers": "对给定 n 和样本 ω，逐个过滤相应复根多重集中的条目。闭盘谓词作用于每个复根 z。",
+      "scope_and_credit": "原文强问仅写 in the unit circle。Bloom 的主条目明确采用小于等于一。Chojecki 定理 1.1 和两个固定 Lean 声明也使用这个闭盘计数。 https://users.renyi.hu/~p_erdos/1961-22.pdf#page=32 https://www.erdosproblems.com/522 https://www.ulam.ai/research/erdos522-final.pdf#page=9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "与外部声明对接时，将实数序列乘以二分之一，双倍根比例趋于一便给出冻结比例趋于二分之一。零阶项不影响任一极限。",
+      "clause": "almost-sure-limit-en",
+      "conclusion": "正向证明断言事件的测度为一。否证须给出合格过程且其收敛事件的测度异于一，单个失败样本不足以构成否证。",
+      "definitions": "自然数 atTop 和实数二分之一的邻域给出通常序列极限。根数和次数在相除前都转为实数。",
+      "dependencies": "任取逐坐标可测代表并重编码成符号，所有坐标在全测集上同时相同。每阶比例只依赖有限符号向量，故可测代表上的收敛事件由可数并交给出，原事件与其只差零测集。",
+      "hypotheses": "概率一结论以一个共同概率测度、整列独立性和逐项均匀律为前提，所有阶数在固定同一个样本后比较。",
+      "nonvacuity": "乘积公平符号空间实现前提。该空间的一阶比例恒为一，显示极限条件有实质内容，并未要求每阶比例等于二分之一。",
+      "quantifiers": "对每个合格过程，测量满足收敛的样本 ω。对该样本任给正误差，存在依赖样本及误差的阈值，之后所有阶数皆满足误差限制。",
+      "scope_and_credit": "式（V.2.2）的 for almost all t 对应概率一极限。Kawada 和 Kitamura 在固定桥接声明中均给出正向证明。 https://users.renyi.hu/~p_erdos/1961-22.pdf#page=32 https://github.com/chreia/erdos-522/blob/57af1556d1b40f37d09d1270495acc0f282ff0fc/lean/Erdos522/Bridge/FormalConjectures.lean#L238-L253 https://github.com/KitaKen1/erdos-522-strong-law/blob/9374493206d192708ef50f90f2752aa0dc690e16/lean/Erdos522StrongLawFC.lean#L9084-L9097",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文公式显示小于等于一及实数二分之一。对 n 取正整数尾部，单位圆周仍按重数计入根数。",
+      "clause": "almost-sure-limit-zh",
+      "conclusion": "中文陈列公式和英文行内公式均是根数除以 n 趋于二分之一。Lean 断言所有上述条件下此极限成立的样本事件测度为一。",
+      "definitions": "中文的闭盘、复根、重数及比例分别落实为复数闭球、根多重集、过滤后的基数和实数商。",
+      "dependencies": "实际中文题面七式、假设四式均用固定 KaTeX 0.19.1 严格解析，每式均生成 MathML。Lean 的事件与实数极限来自 Mathlib。",
+      "hypotheses": "中文的同一列独立随机符号与公平概率假设，在各 n 之间保持不变，并与同一站点修订的英文条件对应。",
+      "nonvacuity": "公平硬币坐标给出满足假设的真实模型。此模型中有限符号前缀的每个取值都有正概率，允许根数随样本变化。",
+      "quantifiers": "中文的几乎必然修饰整个 n 趋于无穷的极限。n 的尾部条件位于同一个概率一事件内，先固定样本再取极限。",
+      "scope_and_credit": "中文准确转述印本强问的几乎处处范围，并采用索引明确的闭盘。独立的开盘依概率问题和零一系数变体具有各自的文献依据。 https://users.renyi.hu/~p_erdos/1961-22.pdf#page=32 https://www.erdosproblems.com/522",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "412d4aa4f2cfbff66c49f4fb8cc69332b67e45c5d165640927a71140d12b9822",
+  "repository": "lean4human/L4H-20261214-015235-AC2B-ClosedUnitDiskStrongLawForLittlewoodPolynomials",
+  "reviewer_operation": "site-review-UvFF3oDotQMIoYlMNqAzvgGHkwwbfsg4Snb0GZmUIdo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "在纸本原件的 PDF 第 32 页核对了印本第 252 页。Paul Erdős 在第 V 节第 2 项写 “in the unit circle”，以式（V.2.2）问该根数除以 n 是否趋于二分之一，随后写 “for almost all t?”。同一 t 决定一列系数和所有阶数的部分和。该项开头写正负一，随后引入 t 的二进制展开，系数编码有歧义。冻结稿采用 Erdős Problems 第 522 题主条目明确给出的独立均匀正负一和闭盘。紧接式后的“all but”句明确写严格开盘，提出较弱的依概率问题。式（V.2.1）的实根问题另有对象。 https://users.renyi.hu/~p_erdos/1961-22.pdf#page=32 https://www.erdosproblems.com/522\n\n同一修订的管理记录把 1961 年印本列首，并附 Paul Erdős 的 origin 及 sourceYear 1961。Bloom 的索引是边界约定的来源。原文以疑问提出式（V.2.2），所以 targetRegistration.kind 及 form 为 open-question。research-paper 和 erdos-problems 标记对应印本和索引。probability-theory 对应独立分布及几乎必然收敛，complex-analysis 和 polynomials 对应复平面内的多项式根。三条书面解答的角色是 written-proof，两条固定 Lean 解答的角色是 prior-solution。\n\n冻结目标 SHA-256 与 context 一致，管理记录 revision 3 的 leanStatement 加上文件头和命题包装逐字等于 Target.lean。管理回读的英文和中文题名、来源、题面及假设与冻结稿一致。用固定的 KaTeX 0.19.1 以严格报错模式渲染实际解码后的内容。每种语言的题面 7 式、假设 4 式均生成 MathML，且两语公式序列逐字一致。比例极限在英文为行内式，在中文为陈列式。\n\nChojecki 的定理 1.1 及第 9 至 10 页的证明在同一独立符号列上给出闭盘误差为样本依赖的 O(n 的 399/400 次方)，足以得出强定律。Kwon 与 Zou 的固定稿第 30 页推论 9.6 用 P_{n+1} 换回次数 n，并给出几乎必然的闭盘极限。其定理 9.4 同时控制开盘与闭盘。Kawada 的 arXiv:2610.11324v1 第 3 页推论 1.2 对每阶独立公平符号允许阶间任意依赖，在同一列的部分和上直接适用。其定理 1.1 的连续径向剖面在零处为二分之一。对固定负 x，用半径 1+x/n 的闭盘下界夹逼严格开盘，再令 x 从下方趋于零，也得到严格开盘的强定律。Yakir 的 arXiv:2011.06234v2 定理 1 只给出每阶罕见例外的概率趋零，足以处理较弱问题。 https://www.ulam.ai/research/erdos522-final.pdf#page=9 https://raw.githubusercontent.com/ykwon0407/erdos-521-522/c995c5285183b8b64cb9db7cf35016e29590ce96/Erdos_522_final.pdf#page=30 https://arxiv.org/html/2610.11324v1#S1.Thmtheorem2 https://arxiv.org/abs/2011.06234v2\n\n固定 Formal Conjectures 主声明为 Erdos522.erdos_522。Kawada 在 57af1556d1b40f37d09d1270495acc0f282ff0fc 的 FormalConjectures.Erdos522Mirror.erdos_522 从均匀系数定理推出双倍闭盘比例收敛到一。Kitamura 在 9374493206d192708ef50f90f2752aa0dc690e16 的 E522.erdos_522_solved 由 transferPM 和完全收敛定理得到同方向，并另给零一系数变体。二者的 answer(True) 通向全称命题。按 μ 构造 MeasureSpace，把独立性和均匀性封装为 KacCoefficients，化简 countP 为过滤多重集基数，再将收敛序列和极限都乘以二分之一，即与冻结目标相接。两个证明声明及各自同提交的 LICENSE 已与固定公开原件逐字节比对，代码许可证均为 Apache 2.0。Kawada 的桥接文件同时保留 Formal Conjectures 作者和许可证归属。再分发代码须按许可证保留适用通知、许可证副本及修改标示。论文引文按所引版本使用，arXiv v1 的公开记录列出 arXiv 非独占分发许可。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/522.lean#L127 https://github.com/chreia/erdos-522/blob/57af1556d1b40f37d09d1270495acc0f282ff0fc/lean/Erdos522/Bridge/FormalConjectures.lean#L238-L253 https://github.com/KitaKen1/erdos-522-strong-law/blob/9374493206d192708ef50f90f2752aa0dc690e16/lean/Erdos522StrongLawFC.lean#L9084-L9097 https://github.com/chreia/erdos-522/blob/57af1556d1b40f37d09d1270495acc0f282ff0fc/LICENSE https://github.com/KitaKen1/erdos-522-strong-law/blob/9374493206d192708ef50f90f2752aa0dc690e16/LICENSE https://arxiv.org/abs/2610.11324v1\n\n本次结论属于来源准入内容审核。外部数学与 Lean 证据支持正向证明。本站的目标 elaboration 及证明验收须以题仓、相应 PR 与固定提交的必需 CI 状态，以及同一运行编号和尝试次数的准入或证明回执为准。源码转接属于静态比较，当前材料中的本站证明验收保持待核。",
+  "source_digest": "18718ebb58f7670fa25c6a667c16bb099ff0b27c72a6b4cb2a0f0c10e671bbcb",
+  "target_id": "proposition"
+}
